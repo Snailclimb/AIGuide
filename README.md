@@ -28,16 +28,16 @@ AIGuide 仓库里也会同步维护一部分可直接安装的 Agent Skill，目
 安装方式：
 
 ```bash
-npx skills add Snailclimb/AIGuide --path skills/drawio-chart
+npx skills add Snailclimb/AIGuide --skill drawio-chart
 ```
 
-如果你主要在 Codex 里使用，也可以直接从 GitHub 安装：
+如果用 Codex，可以指定安装目标并跳过交互：
 
 ```bash
-python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --repo Snailclimb/AIGuide \
-  --path skills/drawio-chart
+npx -y skills add Snailclimb/AIGuide --skill drawio-chart --agent codex --yes
 ```
+
+Java 编码规范和 Codex 自带安装器的用法见 [Skills 安装说明](./skills/README.md#如何安装)。
 
 ## 怎么读
 

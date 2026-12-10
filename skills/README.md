@@ -17,29 +17,23 @@ skill-name/
 
 适合已经在使用 [skills.sh](https://skills.sh/) / `npx skills` 生态的用户。
 
-安装单个 skill：
+在项目目录执行命令，用 `--skill` 指定要装的 Skill，例如 `drawio-chart`：
 
 ```bash
-npx skills add Snailclimb/AIGuide --path skills/<skill-name>
+npx skills add Snailclimb/AIGuide --skill drawio-chart
 ```
 
-例如安装 `drawio-chart`：
+如果用 Codex，可以加上 `--agent codex --yes`，指定安装目标并跳过交互：
 
 ```bash
-npx skills add Snailclimb/AIGuide --path skills/drawio-chart
+npx -y skills add Snailclimb/AIGuide --skill drawio-chart --agent codex --yes
 ```
+
+安装 Java 编码规范时，把 `drawio-chart` 换成 `java-coding-standards`。在项目范围安装时，Codex 与部分 Agent 共用 `.agents/skills/`，这些工具也可能读到同一份 Skill。安装参数和目标目录见 [Skills CLI 官方文档](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)和[支持的 Agent 列表](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)。
 
 ### 方式二：在 Codex 中直接从 GitHub 安装
 
-适合主要在 Codex 中使用 skill 的用户。
-
-```bash
-python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --repo Snailclimb/AIGuide \
-  --path skills/<skill-name>
-```
-
-例如：
+如果本机装有 Codex 的 `skill-installer` 脚本，可以用 `--path` 指定仓库内的 Skill 目录。例如：
 
 ```bash
 python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
@@ -47,7 +41,7 @@ python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-githu
   --path skills/drawio-chart
 ```
 
-安装完成后，建议重启 Codex，让新 skill 生效。
+安装 Java 编码规范时，把 `--path` 的值换成 `skills/java-coding-standards`。安装后重启 Codex 即可加载新 Skill。
 
 ## 如何使用
 
@@ -63,14 +57,14 @@ python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-githu
 
 ### drawio-chart
 
-- 目录：[drawio-chart](/Users/guide/Documents/GitHub/AIGuide/skills/drawio-chart)
+- 目录：[drawio-chart](./drawio-chart)
 - 作用：根据需求生成专业的 draw.io 图表，支持流程图、架构图、时序图、ER 图等，并可导出为 PNG/SVG/PDF。
 - 适用场景：技术文章配图、系统架构图、业务流程图、调用链路图、数据库关系图。
 
 安装：
 
 ```bash
-npx skills add Snailclimb/AIGuide --path skills/drawio-chart
+npx skills add Snailclimb/AIGuide --skill drawio-chart
 ```
 
 使用示例：
@@ -81,14 +75,14 @@ npx skills add Snailclimb/AIGuide --path skills/drawio-chart
 
 ### java-coding-standards
 
-- 目录：[java-coding-standards](/Users/guide/Documents/GitHub/AIGuide/skills/java-coding-standards)
+- 目录：[java-coding-standards](./java-coding-standards)
 - 作用：为 Java / Spring Boot 项目提供分层架构、编码风格、事务、异常、日志、性能与测试方面的工程规范。
 - 适用场景：Java 后端代码生成、重构、代码评审、架构边界检查、Spring Boot 项目规范问答。
 
 安装：
 
 ```bash
-npx skills add Snailclimb/AIGuide --path skills/java-coding-standards
+npx skills add Snailclimb/AIGuide --skill java-coding-standards
 ```
 
 使用示例：
