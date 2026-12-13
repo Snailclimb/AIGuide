@@ -20,24 +20,19 @@
 
 ## Agent Skills
 
-AIGuide 仓库里也会同步维护一部分可直接安装的 Agent Skill，目前已提供：
-
-- `drawio-chart`：根据需求生成专业的 draw.io 图表，支持流程图、架构图、时序图、ER 图等，并可导出为 PNG/SVG/PDF。
-- `java-coding-standards`：为 Java / Spring Boot 项目提供分层架构、编码风格、事务、异常、日志、性能与测试方面的工程规范。
-
-安装方式：
+我平时写技术文章用的两个配图 Skill 放在 [xg-tech-diagrams](https://github.com/Snailclimb/xg-tech-diagrams) 一起维护。想直接给文章配图、对比画风，可以用 `xg-tech-diagrams`。想保留源文件，后续自己拖动节点、修改连线，可以用 `xg-drawio`。
 
 ```bash
-npx skills add Snailclimb/AIGuide --skill drawio-chart
+npx skills add Snailclimb/xg-tech-diagrams --skill xg-drawio
 ```
 
-如果用 Codex，可以指定安装目标并跳过交互：
+原来的 [drawio-chart](./skills/drawio-chart/README.md) 已改名为 `xg-drawio`，更新后请用 `$xg-drawio` 调用。Java 编码规范 [java-coding-standards](./skills/java-coding-standards) 继续在本仓库维护。
 
 ```bash
-npx -y skills add Snailclimb/AIGuide --skill drawio-chart --agent codex --yes
+npx skills add Snailclimb/AIGuide --skill java-coding-standards
 ```
 
-Java 编码规范和 Codex 自带安装器的用法见 [Skills 安装说明](./skills/README.md#如何安装)。
+更多用法见 [Skills 安装说明](./skills/README.md#如何安装)。
 
 ## 怎么读
 

@@ -1,6 +1,6 @@
 # AIGuide Skills
 
-这个目录用于维护可直接安装的 Agent Skill。每个 skill 都是一个独立目录，至少包含：
+本仓库维护 Java 编码规范。技术配图相关的 Skill 已迁到 [xg-tech-diagrams](https://github.com/Snailclimb/xg-tech-diagrams)。安装时请选包含以下文件的独立目录。
 
 ```text
 skill-name/
@@ -17,19 +17,19 @@ skill-name/
 
 适合已经在使用 [skills.sh](https://skills.sh/) / `npx skills` 生态的用户。
 
-在项目目录执行命令，用 `--skill` 指定要装的 Skill，例如 `drawio-chart`：
+在项目目录执行命令，用 `--skill` 指定要装的 Skill，例如 `xg-drawio`：
 
 ```bash
-npx skills add Snailclimb/AIGuide --skill drawio-chart
+npx skills add Snailclimb/xg-tech-diagrams --skill xg-drawio
 ```
 
 如果用 Codex，可以加上 `--agent codex --yes`，指定安装目标并跳过交互：
 
 ```bash
-npx -y skills add Snailclimb/AIGuide --skill drawio-chart --agent codex --yes
+npx -y skills add Snailclimb/xg-tech-diagrams --skill xg-drawio --agent codex --yes
 ```
 
-安装 Java 编码规范时，把 `drawio-chart` 换成 `java-coding-standards`。在项目范围安装时，Codex 与部分 Agent 共用 `.agents/skills/`，这些工具也可能读到同一份 Skill。安装参数和目标目录见 [Skills CLI 官方文档](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)和[支持的 Agent 列表](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)。
+安装 Java 编码规范时使用下方的 AIGuide 命令。在项目范围安装时，Codex 与部分 Agent 共用 `.agents/skills/`，这些工具也可能读到同一份 Skill。安装参数和目标目录见 [Skills CLI 官方文档](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)和[支持的 Agent 列表](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)。
 
 ### 方式二：在 Codex 中直接从 GitHub 安装
 
@@ -37,40 +37,40 @@ npx -y skills add Snailclimb/AIGuide --skill drawio-chart --agent codex --yes
 
 ```bash
 python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --repo Snailclimb/AIGuide \
-  --path skills/drawio-chart
+  --repo Snailclimb/xg-tech-diagrams \
+  --path skills/xg-drawio
 ```
 
-安装 Java 编码规范时，把 `--path` 的值换成 `skills/java-coding-standards`。安装后重启 Codex 即可加载新 Skill。
+安装 Java 编码规范时，把 `--repo` 换成 `Snailclimb/AIGuide`，`--path` 换成 `skills/java-coding-standards`。安装后重启 Codex 即可加载新 Skill。
 
 ## 如何使用
 
 安装完成后，通常可以直接在对话里显式引用 skill：
 
 ```text
-使用 $drawio-chart 生成一个用户登录流程图，并导出为 PNG。
+使用 $xg-drawio 生成一个用户登录流程图，并导出为 PNG。
 ```
 
 如果当前 Agent 支持隐式触发，也可以只描述任务，让它自动选择合适的 skill。不过在首次使用时，显式写出 `$skill-name` 往往更稳定。
 
 ## 当前已提供的 Skills
 
-### drawio-chart
+### xg-drawio
 
-- 目录：[drawio-chart](./drawio-chart)
+- 新目录：[xg-drawio](https://github.com/Snailclimb/xg-tech-diagrams/tree/main/skills/xg-drawio)。[旧版迁移说明](./drawio-chart/README.md)。
 - 作用：根据需求生成专业的 draw.io 图表，支持流程图、架构图、时序图、ER 图等，并可导出为 PNG/SVG/PDF。
 - 适用场景：技术文章配图、系统架构图、业务流程图、调用链路图、数据库关系图。
 
 安装：
 
 ```bash
-npx skills add Snailclimb/AIGuide --skill drawio-chart
+npx skills add Snailclimb/xg-tech-diagrams --skill xg-drawio
 ```
 
 使用示例：
 
 ```text
-使用 $drawio-chart 生成一个微服务架构图，包含网关、用户服务、订单服务、Redis、MySQL 和 Kafka，并导出为 PNG。
+用 $xg-drawio 画一张可编辑的订单流程图。待支付时可以取消，支付成功后才能发货。另导出 PNG。
 ```
 
 ### java-coding-standards
