@@ -1,156 +1,209 @@
-# AI 应用开发
+# <img src="assets/brand/logo.svg" width="44" height="44" align="absmiddle" alt=""> AIGuide · AI 应用开发与 AI 编程
 
-你好，我是 [JavaGuide](https://javaguide.cn/) 的作者。最近这段时间，我一直在补 AI 应用开发、AI 编程实战和 AI 面试这几块内容。
+你好，我是 [JavaGuide](https://javaguide.cn/) 的作者。这里整理了我做 AI 应用和用 AI 写代码时积累的实战经验、原理解析和面试题。想给现有项目接入大模型，或是想用 Claude Code、Codex 改好手头的项目，都可以从这里开始。
 
-这份开源指南写给所有想系统学习 **AI 应用开发与 AI 工程化落地** 的同学：后端、前端、测试、架构师、技术管理者、产品技术同学都可以看。你不需要先转算法岗，也不需要一上来就啃训练框架和论文公式；这里重点放在 LLM、Agent、RAG、MCP、Prompt、评测、系统设计、Claude Code、Codex 这些做应用时会真正用到的东西。
+- **AI 应用开发**：<https://javaguide.cn/ai/>
+- **AI 编程实战**：<https://ai.javaguide.cn/>
 
-如果你本来是 Java / Go 后端，会更容易把高并发、缓存、数据库、消息队列、可观测性这些经验迁移过来；如果你是前端、测试或产品技术方向，也可以从 Prompt、RAG、Agent、AI Coding、评测和系统设计切入，理解一个 AI 功能从 Demo 到上线到底要补哪些环节。
+## 目录
 
-- **项目地址**：<https://github.com/Snailclimb/AIGuide>
-- **AI 应用开发专题（在线阅读）**：<https://javaguide.cn/ai/>
-- **AI 编程专题**：<https://javaguide.cn/ai-coding/>
+| 栏目 | 直达专题 |
+| --- | --- |
+| [AI 应用开发](#ai-应用开发) | [入门总览](#入门总览) · [学习路线](#学习路线与建议) · [面试题](#面试题) · [大模型基础](#大模型基础) · [AI Agent](#ai-agent) · [RAG](#rag检索增强生成) · [应用框架](#ai-应用框架) · [系统设计](#ai-系统设计) |
+| [AI 编程技巧](#ai-编程技巧) | [AI 编程工具](#ai-编程工具) · [编辑器与开发工具](#编辑器与开发工具) · [Skills 与扩展](#skills-与扩展) |
+| [AI 编程原理](#ai-编程原理) | [Claude Code 原理](#claude-code-原理) · [Pi 原理](#pi-原理) |
+| [AI 编程实战](#ai-编程实战) | 老项目改造、全栈开发、性能排查与重构 · [补充阅读](#javaguide-主站补充阅读) |
+| 项目资源 | [Agent Skills 安装](./skills/README.md#如何安装) · [内容概览与读者反馈](#内容概览与读者反馈) |
 
-目前每篇文章都会尽量配上真实工程场景、关键参数、踩坑点和图解。内容还在持续更新，有帮助的话欢迎 Star，也欢迎提 Issue 一起补充。
+## AI 应用开发
 
-![AIGuide 内容概览，大量配图](https://oss.javaguide.cn/github/aiguide/aiguide-overview.png)
+### 入门总览
 
-发布之后，收到了不少读者朋友的反馈和推荐。感谢大家，我会继续维护。
+第一次接触大模型，建议先读 [AI 核心概念总览](https://javaguide.cn/ai/ai-core-concepts.html)。接下来可以试着给商城做一个售后助手，按下面的顺序边学边做。
 
-![AIGuide 收到了很多读者朋友的好评和推荐](https://oss.javaguide.cn/github/aiguide/ai-guide-received-many-positive-reviews-and-recommendations-from-readers.png)
+1. **接入模型。** 从[大模型基础](#大模型基础)开始，让助手能流式回答问题，处理超时和输出截断。
+2. **查退货规定。** 用 [RAG](#rag检索增强生成) 检索售后文档，让回答附上对应条款。
+3. **查用户订单。** 给 [Agent](#ai-agent) 提供查单工具，让它在缺少订单号时先追问用户。
+4. **接进现有项目。** 根据技术栈选择 [Java](#java) 或 [Python](#python) 框架，把检索、工具调用和会话记忆串起来。
+5. **上线前做检查。** 对照 [AI 系统设计](#ai-系统设计)，看看怎么防止越权查单、控制调用成本、排查慢请求。
 
-## Agent Skills
+#### 学习路线与建议
 
-我平时写技术文章用的两个配图 Skill 放在 [xg-tech-diagrams](https://github.com/Snailclimb/xg-tech-diagrams) 一起维护。想直接给文章配图、对比画风，可以用 `xg-tech-diagrams`。想保留源文件，后续自己拖动节点、修改连线，可以用 `xg-drawio`。
+- [2026 学习路线合集](https://javaguide.cn/roadmap/)
+- [Java / Go 开发者的 AI 应用开发与 Agent 学习路线](https://javaguide.cn/roadmap/java-to-ai-roadmap.html)
+- [后端开发者转型 AI Agent 学习建议](https://javaguide.cn/roadmap/backend-to-ai-agent-roadmap.html)
+- [后端开发者的全栈学习路线](https://javaguide.cn/roadmap/full-stack-roadmap.html)
 
-```bash
-npx skills add Snailclimb/xg-tech-diagrams --skill xg-drawio
-```
+### [面试题](https://javaguide.cn/ai/interview-questions/)
 
-原来的 [drawio-chart](./skills/drawio-chart/README.md) 已改名为 `xg-drawio`，更新后请用 `$xg-drawio` 调用。Java 编码规范 [java-coding-standards](./skills/java-coding-standards) 继续在本仓库维护。
+| 文章 | 复习重点 |
+| --- | --- |
+| [AI 应用开发面试指南](https://javaguide.cn/ai/interview-questions/ai-interview-guide.html) | 怎样把大模型、RAG、Agent 和系统设计串成一条复习路线？ |
+| [大模型基础面试题](https://javaguide.cn/ai/interview-questions/llm-interview-questions.html) | 如何处理上下文超限、校验结构化输出、核对评测答案？ |
+| [AI Agent 面试题](https://javaguide.cn/ai/interview-questions/agent-interview-questions.html) | 为什么要用 Agent？怎么管理记忆、工具和任务状态？ |
+| [Agent 项目面试实战](https://javaguide.cn/ai/interview-questions/agent-project-interview-guide.html) | 如何讲清架构选型、评测指标和一次失败案例的复盘？ |
+| [RAG 面试题](https://javaguide.cn/ai/interview-questions/rag-interview-questions.html) | 如何确定切分策略，分别评估召回和重排效果？ |
+| [AI 系统设计面试题](https://javaguide.cn/ai/interview-questions/ai-system-design-interview-questions.html) | Java 和 Python 服务如何协作？中断的任务怎么恢复？ |
 
-```bash
-npx skills add Snailclimb/AIGuide --skill java-coding-standards
-```
+### [大模型基础](https://javaguide.cn/ai/llm-basis/)
 
-更多用法见 [Skills 安装说明](./skills/README.md#如何安装)。
+| 文章 | 关键问题 |
+| --- | --- |
+| [LLM 运行机制](https://javaguide.cn/ai/llm-basis/llm-operation-mechanism.html) | Token、上下文窗口和采样参数怎么影响输出？ |
+| [大模型 API 调用](https://javaguide.cn/ai/llm-basis/llm-api-engineering.html) | SSE 连接中断后怎么取消请求？哪些失败可以重试？ |
+| [结构化输出与 Function Calling](https://javaguide.cn/ai/llm-basis/structured-output-function-calling.html) | 如何约束 JSON 格式，校验模型传来的工具参数？ |
+| [AI 应用评测体系](https://javaguide.cn/ai/llm-basis/llm-evaluation.html) | 怎么构建评测集，判断一次改动有没有提高回答质量？ |
+| [大模型怎么选？](https://javaguide.cn/ai/llm-basis/llm-model-selection.html) | 同一批售后问题，为什么按实际用户提问的比例加权后，选型结论会变？ |
 
-## 怎么读
+### [AI Agent](https://javaguide.cn/ai/agent/)
 
-如果你是第一次系统学 AI 应用开发，建议按这个顺序走：
+| 文章 | 关键问题 |
+| --- | --- |
+| [AI Agent 核心概念](https://javaguide.cn/ai/agent/agent-basis.html) | Agent Loop 如何决定下一步？什么时候用固定工作流就够了？ |
+| [Agent 记忆系统](https://javaguide.cn/ai/agent/agent-memory.html) | 短期和长期记忆分别存什么？如何检索和清理？ |
+| [多 Agent 协作](https://javaguide.cn/ai/agent/multi-agent.html) | 并行任务怎么拆分、共享状态和处理冲突？ |
+| [提示词工程](https://javaguide.cn/ai/agent/prompt-engineering.html) | 如何用示例和任务分解改善输出，再用回归集验证效果？ |
+| [上下文工程](https://javaguide.cn/ai/agent/context-engineering.html) | 如何分配 Token 预算，压缩后怎么找回任务约束？ |
+| [Agent Skills](https://javaguide.cn/ai/agent/skills.html) | SKILL.md 如何按需加载？执行中怎么管理 Skill 版本？ |
+| [MCP 协议](https://javaguide.cn/ai/agent/mcp.html) | Host、Client 和 Server 怎么配合？和 Function Calling 有什么关系？ |
+| [Harness Engineering](https://javaguide.cn/ai/agent/harness-engineering.html) | 模型之外，谁负责工具、状态、验证和故障恢复？ |
+| [Workflow、Graph 与 Loop](https://javaguide.cn/ai/agent/workflow-graph-loop.html) | 文章审核流程里的节点、条件分支和循环怎么设计？ |
+| [Loop Engineering](https://javaguide.cn/ai/agent/loop-engineering.html) | 代码改了几轮还没通过测试，什么时候该停下来？ |
 
-1. 先看 **大模型基础**：把 Token、上下文窗口、采样参数、API 调用、结构化输出和评测搞清楚。
-2. 再看 **RAG**：企业知识库问答最常见，坑也最多，文档处理、向量检索、更新链路和评测都得补。
-3. 接着看 **AI Agent**：从工具调用和记忆入手，再看上下文工程、MCP、Skills、工作流编排和 Harness Engineering。
-4. 用 Java 开发时，可以先看 **Java AI 框架**里的 Spring AI 实战，把检索、会话记忆和工具调用接进同一条业务链路。
-5. 最后看 **AI 系统设计**：把 Demo 放进生产环境，处理网关、限流、fallback、成本、观测、安全和灰度。
+### [RAG（检索增强生成）](https://javaguide.cn/ai/rag/)
 
-AI Coding 不是另一条完全独立的线。它更像是日常研发方式的升级，写业务代码、改前端页面、补测试、做重构、查线上问题都能用。建议一边学 AI 应用开发，一边用 Claude Code、Codex、Cursor、Trae 这类工具练起来。
+| 文章 | 关键问题 |
+| --- | --- |
+| [RAG 基础概念](https://javaguide.cn/ai/rag/rag-basis.html) | 知识库问答什么时候用检索、长上下文或微调？ |
+| [文档处理与切分](https://javaguide.cn/ai/rag/rag-document-processing.html) | 怎样切分 PDF、表格和图片，才能保留完整语义？ |
+| [向量索引与向量数据库](https://javaguide.cn/ai/rag/rag-vector-store.html) | HNSW 和 IVFFLAT 怎么选？什么时候需要单独部署向量库？ |
+| [知识库文档更新](https://javaguide.cn/ai/rag/rag-knowledge-update.html) | 文档改版后，怎样增量更新、去重和回滚？ |
+| [GraphRAG](https://javaguide.cn/ai/rag/graphrag.html) | 哪些问题需要借助实体关系和社区摘要来回答？ |
+| [检索优化](https://javaguide.cn/ai/rag/rag-optimization.html) | 答非所问时，该改查询、召回、重排还是上下文？ |
+| [RAG 评测与线上观测](https://javaguide.cn/ai/rag/rag-evaluation.html) | 怎样分别衡量检索、生成和拒答质量？ |
+| [Embedding 与 Reranker 选型](https://javaguide.cn/ai/rag/embedding-reranker.html) | 如何逐题比较候选模型，判断效果提升是否值得增加成本？ |
 
-## 学习路线与建议
+### [AI 应用框架](https://javaguide.cn/ai/framework/)
 
-- [学习路线合集（2026 最新版）](https://javaguide.cn/roadmap/)：统一整理 Java 后端、AI 应用开发、AI Agent 和全栈方向的系统学习建议。
-- [Java/Go 开发者 AI 应用开发与 Agent 学习路线（2026 最新版）](https://javaguide.cn/roadmap/java-to-ai-roadmap.html)：面向后端开发者，按大模型基础、LLM API、Prompt、RAG、Agent、工程化和项目实战拆解学习路径。
-- [后端开发者转型 AI Agent 学习建议（2026 最新版）](https://javaguide.cn/roadmap/backend-to-ai-agent-roadmap.html)：先判断是否适合转型，再看 Java AI 与 Python AI 怎么选、能投什么岗位、应该如何学习。
-- [后端开发者全栈学习路线（2026 最新版）：AI 时代如何补齐前端和交付能力](https://javaguide.cn/roadmap/full-stack-roadmap.html)：结合 AI 编程工具，补齐前端、接口联调、权限、部署和独立交付能力。
-- [AI 核心概念总览：LLM、Agent、RAG、MCP 与系统设计](https://javaguide.cn/ai/ai-core-concepts.html)：串联大模型、Agent、RAG、MCP、评测与系统设计，建立整体知识框架。
+先读 [AI 应用框架核心概念与选型](https://javaguide.cn/ai/framework/ai-framework-selection.html)，了解直接调用模型 SDK 和使用框架的区别。已经选好技术栈，可以直接看对应的实现。
 
-## 面试题
+#### Java
 
-- [AI 应用开发面试题专题](https://javaguide.cn/ai/interview-questions/)：按大模型基础、AI Agent、RAG 和 AI 系统设计组织复习路线。
-- [AI 应用开发面试指南](https://javaguide.cn/ai/interview-questions/ai-interview-guide.html)：把 LLM、RAG、Agent、系统设计这几条线串起来，适合系统复盘。
-- [大模型基础面试题总结](https://javaguide.cn/ai/interview-questions/llm-interview-questions.html)：覆盖上下文窗口、API 调用、结构化输出，以及怎么核验合成的评测题和参考答案。
-- [AI Agent 面试题总结](https://javaguide.cn/ai/interview-questions/agent-interview-questions.html)：从工具调用、记忆和 MCP 讲到上下文压缩核验、Skill 版本管理、Graph 选型与失败处理。
-- [RAG 面试题总结](https://javaguide.cn/ai/interview-questions/rag-interview-questions.html)：覆盖文档切分、混合检索、GraphRAG 和评测，也讲怎么分别比较 Embedding 与 Reranker。
-- [AI 系统设计面试题总结](https://javaguide.cn/ai/interview-questions/ai-system-design-interview-questions.html)：覆盖 Spring AI、Java 与 Python Agent 服务协作、任务状态恢复、网关和 Trace 排查。
-- [Agent 项目面试怎么讲？从系统架构、技术选型到 Badcase 复盘](https://javaguide.cn/ai/interview-questions/agent-project-interview-guide.html)：从系统架构、技术选型、工具治理和评测指标讲到 Badcase 复盘，准备 Agent 项目深挖。
+| 框架 | 阅读重点 |
+| --- | --- |
+| [Spring AI](https://javaguide.cn/ai/framework/spring-ai.html) | ChatClient 和 Advisor 怎样组织检索、会话记忆和工具调用？ |
+| [LangChain4j](https://javaguide.cn/ai/framework/langchain4j.html) | AI Services 怎样通过动态代理把 Java 接口调用变成模型请求？ |
+| [Spring AI Alibaba](https://javaguide.cn/ai/framework/spring-ai-alibaba.html) | 如何用 ReactAgent 和图编排实现并行处理与人工审批？ |
+| [AgentScope Java](https://javaguide.cn/ai/framework/agentscope-java.html) | 同一个 ReActAgent 服务多个会话时，怎么中断指定的一次调用？ |
 
-## 大模型基础
+#### Python
 
-- [大模型基础专题](https://javaguide.cn/ai/llm-basis/)：从模型运行机制、API 调用、结构化输出到 AI 应用评测，先把调用链路看明白。
-- [LLM 运行机制：Token、上下文窗口与采样参数怎么影响输出](https://javaguide.cn/ai/llm-basis/llm-operation-mechanism.html)：把 Token、上下文窗口、Temperature、Top-p、Max Tokens 这些基础概念讲透。
-- [大模型 API 调用工程实践：流式输出、重试、限流与结构化返回](https://javaguide.cn/ai/llm-basis/llm-api-engineering.html)：从一次后端请求入手，拆解 SSE 流式返回、超时与取消、重试边界和调用观测。
-- [大模型结构化输出：从 JSON 契约到 Function Calling 落地](https://javaguide.cn/ai/llm-basis/structured-output-function-calling.html)：分清 JSON Mode、JSON Schema 和 Structured Outputs，再看工具调用参数如何在服务端校验。
-- [AI 应用评测体系：从 Golden Set 构建到线上灰度闭环](https://javaguide.cn/ai/llm-basis/llm-evaluation.html)：从构建评测集、核验合成题和参考答案，讲到 LLM-as-Judge、Trace 回放和 CI 回归。
+| 框架 | 阅读重点 |
+| --- | --- |
+| [LangChain](https://javaguide.cn/ai/framework/langchain.html) | Runnable 如何串起提示词、模型和输出解析器？ |
+| [LangGraph](https://javaguide.cn/ai/framework/langgraph.html) | 并行节点如何合并状态？任务中断后怎么从检查点恢复？ |
+| [LlamaIndex](https://javaguide.cn/ai/framework/llamaindex.html) | 从文档索引到答案合成，怎么根据引用编号找回原文？ |
+| [OpenAI Agents SDK](https://javaguide.cn/ai/framework/openai-agents-sdk.html) | Runner 如何执行工具？任务移交和把 Agent 当作工具调用有什么区别？ |
 
-## AI Agent
+### [AI 系统设计](https://javaguide.cn/ai/system-design/)
 
-- [AI Agent 专题](https://javaguide.cn/ai/agent/)：从 Agent 基础概念、Memory、Prompt、Context 到 MCP、Skills 和 Harness Engineering。
-- [AI Agent 核心概念：Agent Loop、Plan-and-Execute、结构化任务契约、Agentic Workflows、Tools 注册](https://javaguide.cn/ai/agent/agent-basis.html)：从一次工具调用认识 Agent Loop，再比较几种常见范式和固定工作流的适用场景。
-- [AI Agent 记忆系统：短期记忆、长期记忆与记忆演化机制](https://javaguide.cn/ai/agent/agent-memory.html)：拆解记忆的写入、检索和清理，比较 Markdown 与向量检索的用法，并说明怎么用 Trace 排查记忆问题。
-- [大模型提示词工程（Prompt Engineering）是什么？提示词技巧有哪些？](https://javaguide.cn/ai/agent/prompt-engineering.html)：从提示词四要素讲到少样本、任务分解和结构化输出，并用回归集验证提示词修改。
-- [上下文工程(Context Engineering) 是什么？和 Prompt Engineering 有什么区别？](https://javaguide.cn/ai/agent/context-engineering.html)：一次模型调用前怎么组装上下文、分配 Token 预算，以及压缩后怎么核对任务约束和未完成事项。
-- [Agent Skills 是什么？和 Prompt、MCP 到底差在哪？](https://javaguide.cn/ai/agent/skills.html)：从 `SKILL.md` 的组织、按需加载和工作流设计，讲到运行中的任务如何绑定 Skill 版本。
-- [什么是 Model Context Protocol (MCP)？和 Function Calling、Agent 什么关系？](https://javaguide.cn/ai/agent/mcp.html)：沿一次调用梳理 Host、Client 和 Server 的分工，并比较 stdio 与 Streamable HTTP 的接入方式。
-- [Harness 是什么？Harness Engineering 六层架构与 Agent 工程实践](https://javaguide.cn/ai/agent/harness-engineering.html)：从 Agent = Model + Harness 出发，结合团队实践讲清上下文、工具、状态、验证和故障恢复。
-- [AI 工作流中的 Workflow、Graph 与 Loop：从概念到实现](https://javaguide.cn/ai/agent/workflow-graph-loop.html)：结合 Spring AI Alibaba Graph 的文章审核案例，说明节点、条件边、状态与循环怎么配合。
-- [多 Agent 协作系统设计：任务拆分、状态共享、冲突处理与失败恢复](https://javaguide.cn/ai/agent/multi-agent.html)：怎样把任务拆成可验收的契约，处理并行冲突，并在部分失败后恢复或降级。
-- [Loop Engineering 是什么？为什么说它是新瓶装旧酒？](https://javaguide.cn/ai/agent/loop-engineering.html)：用代码 Agent 的外层循环说明每轮怎么触发、拿什么验证，以及何时该停止或转人工。
+| 文章 | 关键问题 |
+| --- | --- |
+| [AI 应用系统设计](https://javaguide.cn/ai/system-design/ai-application-architecture.html) | 从 Demo 到生产环境，模型、检索和业务服务怎么分工？ |
+| [LLM 与 Agent 安全实战](https://javaguide.cn/ai/system-design/llm-security.html) | 如何防范提示词注入、工具越权和敏感数据泄露？ |
+| [大模型网关](https://javaguide.cn/ai/system-design/llm-gateway.html) | 如何路由到不同模型，处理限流、降级和成本控制？ |
+| [AI 可观测性与 Trace](https://javaguide.cn/ai/system-design/ai-observability.html) | 请求变慢时，怎样定位到具体的模型调用、工具或重试？ |
+| [AI 语音技术](https://javaguide.cn/ai/system-design/ai-voice.html) | 怎样串起 ASR、TTS 和实时语音 Agent，处理打断和延迟？ |
 
-## RAG（检索增强生成）
-
-- [RAG 专题](https://javaguide.cn/ai/rag/)：围绕企业知识库问答，梳理文档处理、向量数据库、GraphRAG、检索优化和知识库更新。
-- [RAG 基础概念：检索、生成与工程取舍](https://javaguide.cn/ai/rag/rag-basis.html)：从一次检索和生成看 RAG 怎么工作，再比较它与传统搜索、长上下文、微调的适用场景。
-- [RAG 文档处理与切分策略：从解析、清洗、Chunking 到多模态内容处理](https://javaguide.cn/ai/rag/rag-document-processing.html)：沿文档入库链路看解析、清洗、分块和分层校验，处理 PDF、表格和图片里的信息。
-- [RAG 向量索引算法和向量数据库](https://javaguide.cn/ai/rag/rag-vector-store.html)：HNSW、IVFFLAT、pgvector、Milvus、Elasticsearch 等怎么选。
-- [RAG 知识库文档如何更新：增量更新、版本控制、去重与全量重建](https://javaguide.cn/ai/rag/rag-knowledge-update.html)：文档变更后怎么同步、去重、回滚、灰度和监控。
-- [GraphRAG：用图结构补充向量检索](https://javaguide.cn/ai/rag/graphrag.html)：看实体、关系与社区摘要怎样支持不同问题，并了解引入图结构的成本。
-- [RAG 优化：从召回、重排到上下文工程](https://javaguide.cn/ai/rag/rag-optimization.html)：用失败样本定位问题，再判断该改查询、召回、重排还是上下文。
-- [RAG 评测：从离线数据集到线上可观测性](https://javaguide.cn/ai/rag/rag-evaluation.html)：构建评测集，分别检查检索、生成和拒答质量，并结合版本比较与线上观测指导优化。
-- [Embedding 与 Reranker 怎么选？从候选约束到逐题比较](https://javaguide.cn/ai/rag/embedding-reranker.html)：筛选候选模型，分别比较召回与重排，并结合逐题结果和成本决定是否更换。
-
-## Java AI 框架
-
-- [Java AI 框架专题](https://javaguide.cn/ai/framework/)：沿业务请求理解 Java AI 组件与应用职责。
-- [Spring AI 应用实践：从知识库问答到工具调用](https://javaguide.cn/ai/framework/spring-ai.html)：以售后助手为例，讲解 ChatClient、Advisor、会话记忆、检索、工具调用与流式返回。
-
-## AI 系统设计
-
-- [AI 系统设计专题](https://javaguide.cn/ai/system-design/)：把 Prompt Demo 放进真实后端系统里看，重点关注架构、模型网关、语音链路、可观测、评测和安全治理。
-- [AI 应用系统设计：从 Prompt Demo 到生产级架构](https://javaguide.cn/ai/system-design/ai-application-architecture.html)：拆解模型网关、检索、记忆和工具调用在生产链路里的分工，以及 Java 业务服务如何与 Python Agent 服务协作。
-- [大模型网关详解：多模型路由、Fallback、限流与成本控制](https://javaguide.cn/ai/system-design/llm-gateway.html)：多供应商适配、模型路由、fallback、限流配额、Token 预算、成本归因和审计。
-- [AI 语音技术详解：从 ASR、TTS 到实时语音 Agent 的工程化落地](https://javaguide.cn/ai/system-design/ai-voice.html)：ASR、TTS、VAD、打断处理、低延迟优化和实时语音 Agent。
-- [AI 可观测性与 Trace：如何还原 Agent 的完整执行过程](https://javaguide.cn/ai/system-design/ai-observability.html)：用 Trace 排查答错或变慢的请求，区分上下文增长、模型调用次数、工具耗时和重试带来的影响。
-- [LLM/Agent 安全实战：从 Prompt Injection、工具越权到沙箱隔离](https://javaguide.cn/ai/system-design/llm-security.html)：覆盖 Prompt Injection、工具越权、MCP 授权、敏感数据、沙箱隔离和安全评测。
+[返回目录](#目录)
 
 ## AI 编程
 
-- [AI 编程实践指南](https://javaguide.cn/ai-coding/)：系统整理 Claude Code、Codex、AI IDE、CLI Agent、上下文管理和 AI 辅助开发工作流。
-- [AI 编程面试题（10 道）](https://javaguide.cn/ai-coding/practices/ai-ide.html)：Cursor、Claude Code、Skills、Spec Coding、AI 对开发工作的影响等问题。
+[AI 编程实战指南](https://ai.javaguide.cn/) · [全部文章](https://ai.javaguide.cn/articles/) · [命令速查](https://ai.javaguide.cn/commands/)
 
-### 工具与工作流
+### [AI 编程技巧](https://ai.javaguide.cn/tools/)
 
-- [Vibe Coding 实用技巧](https://javaguide.cn/ai-coding/practices/the-cool-tricks-for-vibe-coding.html)：从 Git、Spec、上下文、任务拆分和多 Agent 协作几个角度讲怎么少踩坑。
-- [Claude Code 使用指南](https://javaguide.cn/ai-coding/practices/claudecode-tips.html)：Claude Code 的配置、常用工作流、Sub-Agent、多实例协作和上下文管理。
-- [CLAUDE.md 最佳实践](https://javaguide.cn/ai-coding/practices/claude-md-best-practices.html)：把项目规则写给 AI 看，避免每次都从零解释仓库。
-- [Claude Code 常用命令](https://javaguide.cn/ai-coding/practices/claudecode-commands.html)：按代码审查、周期检查、目标验收和批量修改选命令。
-- [AI 编程 Skills 选型清单](https://javaguide.cn/ai-coding/practices/programmer-essential-skills.html)：按手头任务挑 Skill，判断哪些值得常备，哪些碰到具体技术栈时再装。
-- [Codex 使用指南](https://javaguide.cn/ai-coding/practices/codex-best-practices.html)：Codex 的配置、AGENTS.md、任务拆解、验证和安全边界。
-- [AI 编程选 CLI 还是 IDE？](https://javaguide.cn/ai-coding/practices/cli-vs-ide.html)：从改接口、调页面和审 Diff 三件事看 CLI 与 IDE 各自适合什么任务。
-- [15 个 Gemini 和 Antigravity 实用技巧](https://javaguide.cn/ai-coding/practices/gemini-antigravity-tips.html)：用订单和评论审核场景说明怎么审方案、批注代码、验收页面和维护项目规则。
-- [DeepSeek Harness 使用指南与原理](https://javaguide.cn/ai-coding/practices/deepseek-harness-guide.html)：从证据验收、会话搜索和上下文排查等用法，讲到 Cordis 插件机制。
-- [10 个值得装的 DeepSeek Harness 插件](https://javaguide.cn/ai-coding/practices/deepseek-harness-plugins.html)：按终端切换、计划批注、上下文分析和手机接续等需求选插件或客户端。
-- [Claude Code Agent View：多会话并行管理实战](https://javaguide.cn/ai-coding/practices/claudecode-agentview.html)：多个 Agent 会话并行时，怎么管理状态、权限确认和任务进度。
-- [Spec Coding 规范驱动编程实战：从 Vibe Coding 到 AI 代码规范](https://javaguide.cn/ai-coding/practices/spec-coding.html)：用 Spec 把需求、约束、验收标准写清楚，再让 AI 动手。
-- [Ghostty 终端配置](https://javaguide.cn/ai-coding/practices/ghostty.html)：配置字体主题、分屏、Quick Terminal 和 Shell Integration，搭好 CLI Agent 的终端工作台。
-- [oh-my-pi 终端编码代理](https://javaguide.cn/ai-coding/practices/oh-my-pi.html)：了解 Hashline、LSP/DAP、内置工具、多模型路由和安装配置。
-- [AI 编程 Skills 的选型与精简](https://javaguide.cn/ai-coding/practices/skill-selection-and-pruning.html)：结合实际使用判断哪些 Skill 值得保留，以及如何精简 Skill 列表。
-- [mattpocock/skills 使用指南](https://javaguide.cn/ai-coding/practices/mattpocock-skills.html)：用知识库面试、SDK 升级和订单导出的例子，说明需求访谈、资料核实、故障诊断和代码审查分别适合用哪个 Skill。
-- [用 draw.io Skill 画技术图](https://javaguide.cn/ai-coding/practices/drawio-chart-skill.html)：用 Agent 生成可编辑的流程图、架构图和模块关系图，保留可维护的 draw.io 源文件。
-- [在 IDEA 中使用 Claude Code 和 Codex](https://javaguide.cn/ai-coding/project/cc-guide.html)：以 CC GUI v0.4.7 为例，介绍插件安装、认证、Diff 查看和常用能力。
+#### AI 编程工具
 
-### Claude Code 原理进阶
+| 文章 | 可以跟着做什么 |
+| --- | --- |
+| [Claude Code 使用指南](https://ai.javaguide.cn/tools/claude-code/guide/) | 配置项目权限，用 [Agent View](https://ai.javaguide.cn/tools/claude-code/guide/#用-agent-view-管理多个后台会话) 管理多个后台会话。 |
+| [Claude Code 常用命令](https://ai.javaguide.cn/tools/claude-code/commands/) | 用 `/simplify`、`/loop` 和 `/batch` 审查改动、定期检查和批量重构。 |
+| [CLAUDE.md 和 AGENTS.md](https://ai.javaguide.cn/tools/claude-code/claude-md/) | 把项目规则写进仓库，按目录拆分不同模块的要求。 |
+| [Codex 使用指南](https://ai.javaguide.cn/tools/codex/guide/) | 从第一条任务描述开始，练习拆解需求、配置工具和验收代码。 |
+| [Gemini 与 Antigravity](https://ai.javaguide.cn/tools/gemini/) | 跟着知识书架案例练习审方案、批注代码和验收页面等 15 个技巧。 |
+| [DeepSeek Harness 使用指南](https://ai.javaguide.cn/tools/deepseek/guide/) | 搜索历史会话、排查上下文、拆分并行任务，了解 Cordis 插件机制。 |
+| [oh-my-pi 使用指南](https://ai.javaguide.cn/tools/oh-my-pi/) | 安装终端编程助手，试用 Hashline、语言服务和多模型路由。 |
+| [Vibe Coding 实用技巧](https://ai.javaguide.cn/tools/the-cool-tricks-for-vibe-coding/) | 用 Git 和任务拆分减少多轮修改后的返工。 |
+| [Spec Coding 规范驱动编程](https://ai.javaguide.cn/tools/spec-coding/) | 写代码前先约定需求、约束和验收条件。 |
 
-- [Claude Code 上下文管理](https://javaguide.cn/ai-coding/principles/claude-code-context-management.html)：窗口预算、Context Rot、渐进式压缩、Sub-agent 隔离与长任务状态管理。
-- [Claude Code 记忆系统](https://javaguide.cn/ai-coding/principles/claude-code-memory.html)：梳理 CLAUDE.md、规则文件、Auto Memory、Subagent Memory 和第三方记忆插件的分工。
-- [Claude Code Skills 加载机制](https://javaguide.cn/ai-coding/principles/claude-code-skills.html)：理解 Skills 的文件结构、发现加载、动态上下文、安全限制和 Subagent 配合方式。
-- [Claude Code Hooks 与自动化工作流](https://javaguide.cn/ai-coding/principles/claude-code-hooks.html)：通过生命周期钩子实现风险拦截、自动格式化、通知与可审计的自动化工作流。
-- [Claude Code 多 Agent 协作机制](https://javaguide.cn/ai-coding/principles/claude-code-multi-agent.html)：区分 Subagent、Subtask、Fork 与 Agent Teams，理解上下文隔离、权限回流和协作成本。
+#### 编辑器与开发工具
 
-### 项目实战
+| 文章 | 使用场景 |
+| --- | --- |
+| [OpenIDEA 的 8 个 Java 开发技巧](https://ai.javaguide.cn/tools/openidea/) | 用 IDEA 快捷键查接口、调试代码，审查 AI 对分页接口的修改。 |
+| [T3 Code 和 Orca 怎么选？](https://ai.javaguide.cn/tools/t3-code/) | 用两个项目对比会话接力和分屏调试。 |
+| [Ghostty 终端配置](https://ai.javaguide.cn/tools/ghostty/) | 配置字体、分屏、快速唤起和 SSH，搭配 Claude Code 和 Codex 使用。 |
+| [在 IDEA 中使用 Claude Code 和 Codex](https://ai.javaguide.cn/tools/cc-guide/) | 通过 CC GUI 连接编程助手，在编辑器里查看代码差异。 |
+| [用 Obsidian 和 Codex 搭建知识库](https://ai.javaguide.cn/tools/obsidian/) | 整理技术笔记、核对新资料，再根据笔记模拟面试。 |
 
-- [IDEA + Qoder：接口优化与代码重构](https://javaguide.cn/ai-coding/cases/idea-qoder-plugin.html)：JetBrains 用户怎么在 IDEA 里用 AI 做接口优化和代码重构。
-- [Trae + MiniMax：Redis 排障与跨语言重构](https://javaguide.cn/ai-coding/cases/trae-m2.7.html)：用 Trae 接入大模型，处理 Redis 问题和跨语言改造。
-- [Claude Code + GLM-5.1：JVM 诊断与慢查询治理](https://javaguide.cn/ai-coding/cases/cc-glm5.1.html)：Claude Code 接入 GLM-5.1，做 JVM 诊断和慢 SQL 治理。
-- [Claude Code + DeepSeek V4：代码审计与数据库迁移](https://javaguide.cn/ai-coding/cases/deepseek-v4-claude-code.html)：看 DeepSeek V4 在代码审计、数据库迁移、多模型协作里的表现。
-- [Claude Code + MiniMax M3：Redis 排障与监控面板](https://javaguide.cn/ai-coding/cases/cc-m3.html)：用长上下文和编码模型处理更完整的工程任务。
-- [Kimi K3：全栈项目、Java 改造与游戏 Demo](https://javaguide.cn/ai-coding/cases/kimi-k3.html)：通过全栈热点追踪系统、Java 项目改造和游戏 Demo，观察长程任务与复杂工程交付表现。
+#### Skills 与扩展
+
+| 文章 | 使用场景 |
+| --- | --- |
+| [AI 编程 Skills 推荐](https://ai.javaguide.cn/tools/programmer-essential-skills/) | 按需求分析、测试驱动开发、代码审查和前端设计挑选 Skill。 |
+| [Skills 的选型与精简](https://ai.javaguide.cn/tools/skill-selection-and-pruning/) | 根据使用频率和重复程度决定哪些 Skill 值得保留。 |
+| [mattpocock/skills 使用指南](https://ai.javaguide.cn/tools/mattpocock-skills/) | 用需求访谈、SDK 升级和订单导出案例练习资料核实和故障诊断。 |
+| [用 3 个 Skill 画技术图](https://ai.javaguide.cn/tools/xg-tech-diagrams/) | 按用途选择 draw.io、SVG 或 AI 生图，附样图、源文件和提示词。 |
+| [10 款 DeepSeek Harness 插件与客户端](https://ai.javaguide.cn/tools/deepseek/plugins/) | 切换模型、批注计划、分析上下文或在手机上接着工作。 |
+
+### [AI 编程原理](https://ai.javaguide.cn/principles/)
+
+#### Claude Code 原理
+
+1. [上下文管理](https://ai.javaguide.cn/principles/claude-code/context-management/) — 上下文窗口的预算花在哪里，什么时候会触发压缩？
+2. [记忆系统](https://ai.javaguide.cn/principles/claude-code/memory/) — CLAUDE.md、Auto Memory 和子代理记忆各自保留哪些信息？
+3. [Skills 加载机制](https://ai.javaguide.cn/principles/claude-code/skills/) — 一条 Skill 指令如何被发现并进入上下文？
+4. [Hooks 与自动化工作流](https://ai.javaguide.cn/principles/claude-code/hooks/) — 如何在工具调用前后执行检查、格式化代码和发送通知？
+5. [多 Agent 协作机制](https://ai.javaguide.cn/principles/claude-code/multi-agent/) — Subagent、Subtask、Fork 和 Agent Teams 如何分配任务和权限？
+
+#### Pi 原理
+
+1. [Pi 架构全景](https://ai.javaguide.cn/principles/pi/architecture/) — 一条修复指令如何触发读文件、改代码和跑测试？
+2. [Agent Loop](https://ai.javaguide.cn/principles/pi/agent-loop/) — 用户中途追加的指令，模型在哪一轮能看到？
+3. [多模型适配](https://ai.javaguide.cn/principles/pi/ai/) — pi-ai 如何统一工具调用格式，切换模型后如何转换历史消息？
+4. [工具调用](https://ai.javaguide.cn/principles/pi/tools/) — 两次编辑同时修改一个文件，怎样避免互相覆盖？
+5. [会话管理](https://ai.javaguide.cn/principles/pi/session/) — 追加写入的 JSONL 记录如何组成一棵会话树？
+6. [上下文工程](https://ai.javaguide.cn/principles/pi/context-engineering/) — 压缩历史消息时，如何保留最初的验收条件？
+7. [扩展机制](https://ai.javaguide.cn/principles/pi/extensions/) — 扩展如何拦截文件写入？Skills、Extensions 和 MCP 怎么选？
+8. [Pi Durable 与崩溃恢复](https://ai.javaguide.cn/principles/pi/durable/) — 进程重启后如何恢复任务，避免重复提交报告？
+
+### [AI 编程实战](https://ai.javaguide.cn/projects/)
+
+| 项目案例 | 工具与模型 | 实战任务 |
+| --- | --- | --- |
+| [改造三个老项目](https://ai.javaguide.cn/projects/codex-astra/) | Codex + GPT-6.3 Astra | 优化插件搜索、改造游戏、完善专注工具。 |
+| [用照片还原 3D 书桌](https://ai.javaguide.cn/projects/codex-blender/) | Codex + Blender | 用 Python 脚本建模，给手机支架加上可调卡槽。 |
+| [订单分析与全局搜索](https://ai.javaguide.cn/projects/step-5/) | Step 5 | 用 18 笔订单验算金额和导出结果，再给老网站加搜索。 |
+| [图片素材库的会话隔离](https://ai.javaguide.cn/projects/image-upload-isolation/) | Claude Code + GLM-5.3 | 在没有登录系统的项目中排查跨会话访问问题。 |
+| [全栈、Java 与游戏开发](https://ai.javaguide.cn/projects/kimi-k3/) | Kimi K3 | 搭建热点追踪系统、改造 Java 项目、试做动作游戏。 |
+| [Redis 性能排查](https://ai.javaguide.cn/projects/cc-m3/) | Claude Code + MiniMax M3 | 从监控数据追到 SCAN 的游标实现。 |
+| [代码审计与数据库迁移](https://ai.javaguide.cn/projects/deepseek-v4-claude-code/) | Claude Code + DeepSeek V4 | 用五个任务比较 V4-Pro 和 V4-Flash 的表现。 |
+| [JVM 诊断与慢查询治理](https://ai.javaguide.cn/projects/jvm-diagnosis/) | Claude Code + GLM-5.1 | 搭建诊断助手，优化耗时 18 秒的慢查询。 |
+| [Redis 排障与跨语言重构](https://ai.javaguide.cn/projects/redis-debug/) | Trae + MiniMax | 排查连接池耗尽问题，用 Go 重写 Redis 源码片段。 |
+| [深分页优化与退款重构](https://ai.javaguide.cn/projects/idea-qoder-plugin/) | IDEA + Qoder | 定位慢接口，逐步改造老项目的退款逻辑。 |
+
+#### JavaGuide 主站补充阅读
+
+- [AI 编程选 CLI 还是 IDE？按任务选择更合适的工作流](https://javaguide.cn/ai-coding/practices/cli-vs-ide.html)
+- [10 道 AI 编程相关的开放性面试问题](https://javaguide.cn/ai-coding/practices/ai-ide.html)
+
+[返回目录](#目录)
+
+## 内容概览与读者反馈
+
+![AIGuide 内容概览，大量配图](https://oss.javaguide.cn/github/aiguide/aiguide-overview.png)
+
+感谢读者朋友们的反馈和推荐。项目会持续更新，欢迎 Star，也欢迎提 Issue 一起补充。
+
+![AIGuide 收到了很多读者朋友的好评和推荐](https://oss.javaguide.cn/github/aiguide/ai-guide-received-many-positive-reviews-and-recommendations-from-readers.png)
